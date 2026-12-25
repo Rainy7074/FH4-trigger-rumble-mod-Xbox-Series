@@ -96,20 +96,28 @@ def main() -> int:
     if args.source_build:
         built = args.source_build.read_bytes()
         built_sha = hashlib.sha256(built).hexdigest().upper()
-        source_diffs = ranges(built, published) if len(built) == len(published) else []
-        source_diff_count = sum(last - first + 1 for first, last in source_diffs)
+        compared_size = min(len(built), len(published))
+        source_diffs = ranges(built[:compared_size], published[:compared_size])
+        size_delta = len(built) - len(published)
+        common_diff_count = sum(last - first + 1 for first, last in source_diffs)
+        source_diff_count = (
+            common_diff_count + abs(size_delta)
+        )
         report["source_build"] = {
             "path": str(args.source_build),
             "size": len(built),
             "sha256": built_sha,
             "byte_identical": built == published,
+            "size_delta": size_delta,
+            "common_prefix_compared_size": compared_size,
+            "common_prefix_difference_count": common_diff_count,
             "difference_count": source_diff_count,
             "difference_range_count": len(source_diffs),
             "first_difference_ranges": [[hex(first), hex(last)] for first, last in source_diffs[:20]],
         }
-        print(f"source build: {built_sha} ({len(built)} bytes)")
+        print(f"source build: {built_sha} ({len(built)} bytes; size delta {size_delta:+d})")
         print(f"source build byte-identical to published: {built == published}")
-        print(f"source build differing bytes: {source_diff_count} in {len(source_diffs)} ranges")
+        print(f"source build differing bytes: {source_diff_count} (common prefix plus length delta); {len(source_diffs)} ranges in the common prefix")
 
     print(f"published: {pub_sha} ({len(published)} bytes)")
     if report["provenance"]:

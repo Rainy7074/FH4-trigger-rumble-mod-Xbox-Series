@@ -30,7 +30,8 @@ try {
         "$hash  $($file.Name)"
     }
     $manifest = Join-Path $packageDir "SHA256SUMS.txt"
-    Set-Content -LiteralPath $manifest -Value $lines -Encoding ascii
+    $manifestText = (($lines -join "`n") + "`n")
+    [IO.File]::WriteAllText($manifest, $manifestText, [Text.Encoding]::ASCII)
 
     if (Test-Path -LiteralPath $zipPath) { Remove-Item -LiteralPath $zipPath }
     Compress-Archive -Path $packageDir -DestinationPath $zipPath -CompressionLevel Optimal
