@@ -1,0 +1,2 @@
+# Static PE verification (Python 3.10+)
+pefile==2024.8.26

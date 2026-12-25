@@ -1,0 +1,29 @@
+# Build outputs (build.bat / tests\run.bat)
+build/
+bin/
+obj/
+out/
+
+# Visual Studio / MSVC user and intermediate files
+.vs/
+*.user
+*.suo
+*.obj
+*.lib
+*.exp
+*.pdb
+*.ilk
+*.iobj
+*.ipdb
+*.sln.docstates
+
+# Python tools
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+
+# Local diagnostics only
+*.dmp
+*.log
+*.tmp
